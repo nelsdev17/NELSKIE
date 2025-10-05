@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills | Nelskie</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117;
+            color: #c9d1d9;
+        }
+        .progress-bar-inner {
+            transition: width 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header Navigation -->
+    <!-- 
+        FIX: Removed 'bg-opacity-80' and 'backdrop-blur-sm' classes. 
+        The 'backdrop-blur' property was creating a new stacking context, 
+        which prevented the fixed-position mobile menu from covering the full viewport.
+        Added a solid background color and a subtle shadow for better separation.
+    -->
+    <header class="sticky top-0 bg-[#0d1117] z-30 p-4 shadow-lg shadow-black/25">
+        <div class="container mx-auto max-w-7xl flex justify-between items-center px-4 sm:px-6">
+            <a href="index.html" class="text-xl font-bold text-white">NELSKIE</a>
+            
+            <!-- Mobile Menu Button -->
+            <button id="menu-toggle" class="md:hidden z-30 p-2">
+                <svg id="menu-open-icon" class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+                <svg id="menu-close-icon" class="w-6 h-6 text-white hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+
+            <!-- Navigation Menu -->
+            <nav id="nav-menu" class="hidden fixed inset-0 bg-gray-900 bg-opacity-95 md:bg-transparent md:relative md:flex md:items-center md:inset-auto md:w-auto md:h-auto">
+                <div class="flex flex-col md:flex-row items-center justify-center h-full space-y-8 md:space-y-0 md:space-x-8 text-lg md:text-sm font-medium">
+                    <a href="./index.html" class="text-gray-400 hover:text-white transition-colors">Home</a>
+                    <a href="./about.html" class="text-gray-400 hover:text-white transition-colors">About</a>
+                    <a href="./project.html" class="text-gray-400 hover:text-white transition-colors">Projects</a>
+                    <a href="#" class="text-white font-semibold transition-colors">Skills</a>
+                    <a href="./contact.html" class="text-gray-400 hover:text-white transition-colors">Contact</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow flex items-center">
+        <div class="container mx-auto max-w-7xl px-6 md:px-8 py-16">
+            
+            <!-- Page Header -->
+            <div class="text-center mb-12">
+                <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-4">My Skillset</h1>
+                <p class="text-lg text-gray-400 max-w-2xl mx-auto">I'm passionate about honing my craft and continuously learning new techniques in the digital and traditional art space.</p>
+            </div>
+
+            <!-- Skills List -->
+            <div class="max-w-3xl mx-auto space-y-8">
+
+                <!-- Skill Item 1: Drawing & Sketching -->
+                <div class="bg-gray-900 p-6 rounded-lg">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center space-x-3">
+                            <!-- Icon -->
+                            <svg class="w-6 h-6 text-blue-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
+                            </svg>
+                            <span class="font-semibold text-white">Drawing & Sketching</span>
+                        </div>
+                        <span class="text-sm font-bold text-blue-400">95%</span>
+                    </div>
+                    <div class="w-full bg-gray-700 rounded-full h-2.5">
+                        <div class="progress-bar-inner bg-gradient-to-r from-blue-500 to-cyan-400 h-2.5 rounded-full" style="width: 0%" data-width="95%"></div>
+                    </div>
+                </div>
+
+                <!-- Skill Item 2: Digital Portrait -->
+                <div class="bg-gray-900 p-6 rounded-lg">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center space-x-3">
+                             <!-- Icon -->
+                            <svg class="w-6 h-6 text-purple-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
+                            </svg>
+                            <span class="font-semibold text-white">Digital Portrait</span>
+                        </div>
+                        <span class="text-sm font-bold text-purple-400">90%</span>
+                    </div>
+                    <div class="w-full bg-gray-700 rounded-full h-2.5">
+                        <div class="progress-bar-inner bg-gradient-to-r from-purple-500 to-pink-500 h-2.5 rounded-full" style="width: 0%" data-width="90%"></div>
+                    </div>
+                </div>
+
+                <!-- Skill Item 3: Graphic Design -->
+                 <div class="bg-gray-900 p-6 rounded-lg">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center space-x-3">
+                             <!-- Icon -->
+                            <svg class="w-6 h-6 text-emerald-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                               <path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.998 15.998 0 011.622-3.385m5.043.025a15.998 15.998 0 001.622-3.385m3.388 1.62a15.998 15.998 0 00-1.622-3.385m-5.043-.025a15.998 15.998 0 01-3.388-1.621m7.543 1.621a15.998 15.998 0 00-3.388-1.621m-4.5 1.5a15.998 15.998 0 01-1.622-3.385m3.388 1.621a15.998 15.998 0 011.622-3.385m-5.043.025a15.998 15.998 0 00-1.622-3.385" />
+                            </svg>
+                            <span class="font-semibold text-white">Graphic Design</span>
+                        </div>
+                        <span class="text-sm font-bold text-emerald-400">80%</span>
+                    </div>
+                    <div class="w-full bg-gray-700 rounded-full h-2.5">
+                        <div class="progress-bar-inner bg-gradient-to-r from-emerald-500 to-lime-500 h-2.5 rounded-full" style="width: 0%" data-width="80%"></div>
+                    </div>
+                </div>
+
+                <!-- Skill Item 4: Painting -->
+                <div class="bg-gray-900 p-6 rounded-lg">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center space-x-3">
+                             <!-- Icon -->
+                            <svg class="w-6 h-6 text-red-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.82m5.84-2.56a14.956 14.956 0 01-5.84 2.56M12 21a9 9 0 100-18 9 9 0 000 18zm0 0h.01M12 3v.01" />
+                            </svg>
+                            <span class="font-semibold text-white">Painting</span>
+                        </div>
+                        <span class="text-sm font-bold text-red-400">85%</span>
+                    </div>
+                    <div class="w-full bg-gray-700 rounded-full h-2.5">
+                        <div class="progress-bar-inner bg-gradient-to-r from-red-500 to-orange-500 h-2.5 rounded-full" style="width: 0%" data-width="85%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="w-full text-center p-4">
+        <p class="text-xs text-gray-500">&copy; 2025 RAISON D'ÊTRE - NELSKIE. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile menu toggle logic
+            const menuToggle = document.getElementById('menu-toggle');
+            const navMenu = document.getElementById('nav-menu');
+            const openIcon = document.getElementById('menu-open-icon');
+            const closeIcon = document.getElementById('menu-close-icon');
+
+            if (menuToggle && navMenu) {
+                menuToggle.addEventListener('click', () => {
+                    navMenu.classList.toggle('hidden');
+                    openIcon.classList.toggle('hidden');
+                    closeIcon.classList.toggle('hidden');
+                });
+            }
+
+            // Animate progress bars on page load
+            const progressBars = document.querySelectorAll('.progress-bar-inner');
+            // We use a short timeout to ensure the transition is visible
+            setTimeout(() => {
+                progressBars.forEach(bar => {
+                    const width = bar.getAttribute('data-width');
+                    bar.style.width = width;
+                });
+            }, 100);
+        });
+    </script>
+</body>
+</html>

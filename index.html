@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nelskie | Digital Artist & Creative Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles to enhance Tailwind */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117; /* A deep, dark blue-gray */
+            color: #c9d1d9; /* A soft off-white for text */
+        }
+
+        /* The main container for the animated grid */
+        .grid-container {
+            display: flex;
+            gap: 1rem; /* Space between columns */
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+        }
+
+        /* Each column of images */
+        .grid-col {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem; /* Space between images */
+            min-width: 0; /* Prevents flex items from overflowing */
+        }
+        
+        /* Keyframe animations for vertical scrolling */
+        @keyframes scroll-up {
+            from {
+                transform: translateY(0);
+            }
+            to {
+                transform: translateY(-100%);
+            }
+        }
+        
+        @keyframes scroll-down {
+            from {
+                transform: translateY(-100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+        
+        /* Apply animations to columns */
+        .grid-col-animate-up {
+            animation: scroll-up linear infinite;
+        }
+
+        .grid-col-animate-down {
+            animation: scroll-down linear infinite;
+        }
+
+        /* Individual images in the grid */
+        .grid-img {
+            width: 100%;
+            aspect-ratio: 1 / 1.25; /* A slightly taller aspect ratio */
+            object-fit: cover;
+            border-radius: 0.75rem; /* Rounded corners for images */
+            opacity: 0.5;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        
+        .grid-img:hover {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+        
+        /* Specific animation durations for variety */
+        .duration-30 { animation-duration: 30s; }
+        .duration-40 { animation-duration: 40s; }
+        .duration-50 { animation-duration: 50s; }
+
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <!-- Header Navigation -->
+    <header class="absolute top-0 left-0 right-0 z-20 p-4">
+        <div class="container mx-auto max-w-7xl flex justify-between items-center px-4 sm:px-6">
+            <h1 class="text-xl font-bold text-white">NELSKIE</h1>
+            
+            <!-- Mobile Menu Button -->
+            <button id="menu-toggle" class="md:hidden z-30 p-2">
+                <svg id="menu-open-icon" class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+                <svg id="menu-close-icon" class="w-6 h-6 text-white hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+
+            <!-- Navigation Menu -->
+            <nav id="nav-menu" class="hidden fixed inset-0 bg-gray-900 bg-opacity-95 md:bg-transparent md:relative md:flex md:items-center md:inset-auto md:w-auto md:h-auto">
+                <div class="flex flex-col md:flex-row items-center justify-center h-full space-y-8 md:space-y-0 md:space-x-8 text-lg md:text-sm font-medium">
+                    <a href="#" class="text-white font-semibold transition-colors">Home</a>
+                    <a href="./about.html" class="text-gray-400 hover:text-white transition-colors">About</a>
+                    <a href="./project.html" class="text-gray-400 hover:text-white transition-colors">Projects</a>
+                    <a href="./skill.html" class="text-gray-400 hover:text-white transition-colors">Skills</a>
+                    <a href="./contact.html" class="text-gray-400 hover:text-white transition-colors">Contact</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow flex items-center">
+        <div class="container mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-2 gap-8 items-center h-full px-6 md:px-8">
+            
+            <!-- Left Side: Intro Copy -->
+            <div class="z-10 text-center lg:text-left py-24 lg:py-0">
+                <p class="text-blue-400 font-bold mb-4 tracking-wider">WELCOME TO MY PORTFOLIO</p>
+                <h2 class="text-4xl md:text-6xl font-extrabold text-white mb-4 leading-tight">
+                    Hi! I'm Nelskie. <br> A Digital Artist & Developer.
+                </h2>
+                <p class="text-lg md:text-xl text-gray-400 mb-8 max-w-xl mx-auto lg:mx-0">
+                    This is my personal space on the web to share my work and connect with people who value creativity, innovation, and dedicated craftsmanship.
+                </p>
+                <a href="./project.html" class="inline-block bg-blue-600 text-white font-bold py-3 px-8 rounded-lg text-lg hover:bg-blue-700 transition-transform transform hover:scale-105 shadow-lg shadow-blue-600/30">
+                    Explore My Projects
+                </a>
+            </div>
+
+            <!-- Right Side: Animated Artwork Grid -->
+            <div class="relative w-full h-[50vh] lg:h-[80vh] overflow-hidden">
+                <div id="animated-grid" class="grid-container">
+                    <!-- Image columns will be generated by JavaScript -->
+                </div>
+            </div>
+
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="w-full text-center p-4">
+        <p class="text-xs text-gray-500">&copy; 2025 RAISON D'ÊTRE - NELSKIE. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile menu toggle
+            const menuToggle = document.getElementById('menu-toggle');
+            const navMenu = document.getElementById('nav-menu');
+            const openIcon = document.getElementById('menu-open-icon');
+            const closeIcon = document.getElementById('menu-close-icon');
+
+            if (menuToggle && navMenu) {
+                menuToggle.addEventListener('click', () => {
+                    navMenu.classList.toggle('hidden');
+                    openIcon.classList.toggle('hidden');
+                    closeIcon.classList.toggle('hidden');
+                });
+            }
+
+            // Image grid animation
+            const grid = document.getElementById('animated-grid');
+            const images = [
+                './images/1.jpg',
+                './images/2.jpg',
+                './images/3.jpg',
+                './images/4.jpg',
+                './images/5.jpg',
+                './images/6.jpg',
+                './images/7.jpg',
+                './images/8.jpg',
+                './images/9.jpg',
+                './images/10.jpg',
+                './images/11.jpg',
+                './images/12.jpg',
+            ];
+
+            const numCols = 4; // Number of columns in the grid
+            const imagesPerCol = 6; 
+
+            for (let i = 0; i < numCols; i++) {
+                const col = document.createElement('div');
+                const animationClass = i % 2 === 0 ? 'grid-col-animate-up' : 'grid-col-animate-down';
+                const durationClass = i % 3 === 0 ? 'duration-50' : (i % 3 === 1 ? 'duration-40' : 'duration-30');
+                col.className = `grid-col flex-1 ${animationClass} ${durationClass}`;
+
+                for (let j = 0; j < imagesPerCol * 2; j++) {
+                    const img = document.createElement('img');
+                    img.src = images[(i * imagesPerCol + j) % images.length];
+                    img.alt = `Digital Artwork Example`;
+                    img.className = 'grid-img';
+                    img.loading = 'lazy';
+                    col.appendChild(img);
+                }
+                grid.appendChild(col);
+            }
+        });
+    </script>
+</body>
+</html>
+
+
